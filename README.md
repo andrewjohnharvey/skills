@@ -81,6 +81,29 @@ If the bug reveals a poor code boundary, follow it with `/improve-codebase-archi
 
 Run `/improve-codebase-architecture` to find the code that causes the most friction. It uses `codebase-design`, `grilling`, and `domain-modeling` to plan the change.
 
+### Review architecture changes in a PR
+
+Run `/pr-architecture-report https://github.com/owner/repo/pull/123` (or `$pr-architecture-report` in Codex) from the target repository. It creates a local offline HTML report with committed before/after diagrams, a complete change inventory, dependency evidence, test reachability, and review questions. It does not run PR code or tests, upload source, post comments, or change the target checkout.
+
+You can also supply a PR number or explicit base/head refs: `/pr-architecture-report base=origin/main head=feature`. The default comparison is the merge base to the pinned head. Git and Python 3.10+ are required; PR lookup also uses authenticated `gh`. Static import reachability is reported separately from executed coverage.
+
+Install the current local version without waiting for publication:
+
+```sh
+npx skills add /absolute/path/to/skills --skill pr-architecture-report
+```
+
+After this repository version is published, install it with `npx skills add andrewjohnharvey/skills --skill pr-architecture-report`. The full installer already includes all personal skills; no installer change is needed. Installation is a separate user action.
+
+To generate a report directly or verify the fixture:
+
+```sh
+python3 skills/pr-architecture-report/scripts/report.py --repo /path/to/target --base origin/main --head feature
+python3 skills/pr-architecture-report/scripts/test_report.py --keep
+```
+
+The commands print an absolute report path. Open it in a browser when desired. Optional `--source-url https://github.com/owner/repo` enables immutable source links for explicit refs. Reports and fixtures go to the OS temporary directory, outside the target checkout. See the skill's extraction guidance for language and dynamic dependency limits.
+
 ### Build TypeScript services
 
 - `/coding-standards` applies TypeScript rules for typed failures, parsed inputs, explicit dependencies, and safe tests.
@@ -145,7 +168,7 @@ Run `/git-guardrails-claude-code` to block commands such as `git push`, `git res
 
 ## Sources
 
-- [Matt Pocock's skills](https://github.com/mattpocock/skills) provide the engineering and planning workflows under the MIT license. `prd-to-plan` keeps an earlier file-based planning workflow.
+- [Matt Pocock's skills](https://github.com/mattpocock/skills) provide the engineering and planning workflows under the MIT license. `prd-to-plan` keeps an earlier file-based planning workflow. `pr-architecture-report` adapts Matt's visual architecture report into a separate committed-PR review skill and retains attribution and the MIT notice in its references.
 - [David Mulroy's skills](https://github.com/dmmulroy/skills) provide `bro`, `coding-standards`, `effect-service-design`, `herdr`, and `prelude`.
 - [Cursor's pstack plugin](https://github.com/cursor/plugins/tree/main/pstack) provides `unslop`.
 - [Daniel Miessler's LifeOS](https://github.com/danielmiessler/LifeOS/tree/main/LifeOS/install/skills/ExtractWisdom) is the source for `extract-wisdom`.
