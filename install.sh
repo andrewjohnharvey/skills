@@ -50,6 +50,14 @@ npx --yes skills@latest add dmmulroy/skills -s \
 # https://github.com/cursor/plugins/tree/main/pstack/skills/unslop
 npx --yes skills@latest add cursor/plugins --full-depth -s unslop "$@"
 
+# HumanLayer's visual explanation skill
+# https://github.com/humanlayer/skills
+npx --yes skills@latest add humanlayer/skills -s show-me "$@"
+
+# Jesse Vincent's superpowers brainstorming skill
+# https://github.com/obra/superpowers
+npx --yes skills@latest add obra/superpowers -s brainstorming "$@"
+
 # Anthropic's skills — https://github.com/anthropics/skills
 npx --yes skills@latest add anthropics/skills -s \
   frontend-design \

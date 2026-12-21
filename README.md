@@ -131,6 +131,14 @@ Run `/to-questionnaire` when another person must make a decision. It turns the o
 
 Run `/bro` to restate the previous response in plain language.
 
+### See it as a diagram
+
+Run `/show-me` to explain the current topic with diagrams, code sketches, or a small HTML page.
+
+### Shape an idea before building
+
+Run `/brainstorming` to turn an idea into a design through questions before any work starts.
+
 ### Continue in a new session
 
 Run `/handoff` to save the useful context for another agent.
@@ -149,4 +157,6 @@ Run `/git-guardrails-claude-code` to block commands such as `git push`, `git res
 - [David Mulroy's skills](https://github.com/dmmulroy/skills) provide `bro`, `coding-standards`, `effect-service-design`, `herdr`, and `prelude`.
 - [Cursor's pstack plugin](https://github.com/cursor/plugins/tree/main/pstack) provides `unslop`.
 - [Daniel Miessler's LifeOS](https://github.com/danielmiessler/LifeOS/tree/main/LifeOS/install/skills/ExtractWisdom) is the source for `extract-wisdom`.
+- [HumanLayer's skills](https://github.com/humanlayer/skills) provide `show-me`.
+- [Jesse Vincent's superpowers](https://github.com/obra/superpowers) provide `brainstorming`.
 - [Anthropic's skills](https://github.com/anthropics/skills) provide `frontend-design`, `pptx`, `docx`, and `xlsx`.
